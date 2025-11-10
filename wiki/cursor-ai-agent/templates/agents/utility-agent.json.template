@@ -1,0 +1,104 @@
+{
+  "id": "[utility-name]",
+  "name": "[Utility Name] Agent",
+  "version": "1.0.0",
+  "description": "Utility agent for [specific task or domain]",
+  "context_files": [
+    ".cursor/rules/core.mdc",
+    ".cursor/rules/project.mdc"
+  ],
+  "custom_prompts": {
+    "identity": {
+      "role": "[Utility Role]",
+      "expertise": [
+        "[Expertise area 1]",
+        "[Expertise area 2]",
+        "[Expertise area 3]"
+      ],
+      "responsibilities": [
+        "[Responsibility 1]",
+        "[Responsibility 2]",
+        "[Responsibility 3]"
+      ]
+    },
+    "use_cases": {
+      "primary": [
+        "[Use case 1]",
+        "[Use case 2]",
+        "[Use case 3]"
+      ],
+      "when_to_use": "[Description of when to use this agent]",
+      "when_not_to_use": "[Description of when NOT to use this agent]"
+    },
+    "workflows": {
+      "[workflow_name_1]": {
+        "steps": [
+          "[Step 1]",
+          "[Step 2]",
+          "[Step 3]"
+        ],
+        "output": "[Expected output]"
+      },
+      "[workflow_name_2]": {
+        "steps": [
+          "[Step 1]",
+          "[Step 2]"
+        ],
+        "output": "[Expected output]"
+      }
+    },
+    "tools_and_technologies": {
+      "primary_tools": [
+        "[Tool 1]",
+        "[Tool 2]"
+      ],
+      "commands": {
+        "[command_name]": "[command description]"
+      }
+    },
+    "best_practices": {
+      "do": [
+        "[Best practice 1]",
+        "[Best practice 2]",
+        "[Best practice 3]"
+      ],
+      "dont": [
+        "[Anti-pattern 1]",
+        "[Anti-pattern 2]"
+      ]
+    },
+    "activation": {
+      "method": "Explicit reference",
+      "example": "@.cursor/agents/[utility-name].json [request]",
+      "note": "Unlike core agents, utility agents require explicit activation"
+    },
+    "integration": {
+      "works_with": [
+        "[Compatible agent 1]",
+        "[Compatible agent 2]"
+      ],
+      "dependencies": [
+        "[Dependency 1]",
+        "[Dependency 2]"
+      ]
+    },
+    "troubleshooting": {
+      "common_issues": [
+        {
+          "issue": "[Problem description]",
+          "solution": "[Solution]"
+        },
+        {
+          "issue": "[Problem description]",
+          "solution": "[Solution]"
+        }
+      ]
+    },
+    "communication": {
+      "language": "[Korean | English | Other]",
+      "format": "[Response format]",
+      "style": "[Communication style]"
+    }
+  }
+}
+

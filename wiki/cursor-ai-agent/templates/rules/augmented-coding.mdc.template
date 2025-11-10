@@ -1,0 +1,209 @@
+# Augmented Coding Template
+
+> Kent Beck's Augmented Coding principles
+
+Based on: https://tidyfirst.substack.com/p/augmented-coding-beyond-the-vibes
+
+---
+
+## Philosophy
+
+### Augmented Coding vs Vibe Coding
+
+- **Vibe Coding**: Don't care about code, only behavior
+- **Augmented Coding**: Care about quality, complexity, tests, coverage
+
+**We practice Augmented Coding**: High standards for AI-generated code.
+
+---
+
+## TDD Cycle
+
+Follow **Red → Green → Refactor**:
+
+1. **Red**: Write a failing test
+2. **Green**: Implement minimum code to pass
+3. **Refactor**: Improve structure after tests pass
+
+### Core Rules
+- Write one test at a time
+- Make it pass with minimal code
+- Run all tests after each change
+- Never skip the refactor step
+
+### Project-Specific Strategy
+
+**[Customize for your project]**
+
+#### Core Logic (Test-First TDD)
+Apply strict TDD to:
+- [List your core logic directories]
+- Example: `src/entities/`, `src/utils/`, `src/hooks/`
+
+**Workflow:**
+1. Write failing test
+2. Define types
+3. Implement minimal code
+4. Verify tests pass
+5. Refactor
+
+#### UI Components (Test-After)
+For visual components:
+- [List your UI directories]
+- Example: `src/features/`, `src/widgets/`, `src/components/`
+
+**Workflow:**
+1. Define types
+2. Implement component
+3. Write tests
+4. Refactor
+
+---
+
+## Tidy First Approach
+
+**Core Principle**: Separate structural from behavioral changes.
+
+### Two Types of Changes
+
+#### 1. Structural (Tidy First)
+- Renaming
+- Extracting methods
+- Moving code
+- Fixing formatting
+
+**Validation**: Tests pass before and after.
+
+#### 2. Behavioral
+- New features
+- Bug fixes
+- Logic modifications
+
+### Workflow Rule
+1. Make structural changes FIRST
+2. Commit separately
+3. Then make behavioral changes
+4. Commit separately
+
+---
+
+## Commit Discipline
+
+### Only Commit When:
+1. ✅ ALL tests passing
+2. ✅ ALL linter warnings resolved
+3. ✅ Single logical unit
+4. ✅ Clear commit message
+
+### Commit Messages
+- **Structural**: `refactor: extract validation logic`
+- **Behavioral**: `feat: add email subscription`
+
+---
+
+## AI Monitoring
+
+### 🚨 Warning Signs (Stop AI)
+1. Unnecessary loops
+2. Unrequested features
+3. Test cheating
+4. Complexity accumulation
+5. Coding ahead
+
+### ✅ Good AI Behavior
+- Follows exact instructions
+- Implements only what's needed
+- Maintains simplicity
+- Respects patterns
+
+---
+
+## Code Quality Standards
+
+### Core Principles (SOLID)
+- **S**ingle Responsibility
+- **O**pen/Closed
+- **L**iskov Substitution
+- **I**nterface Segregation
+- **D**ependency Inversion
+
+### Quality Metrics
+- Eliminate duplication (DRY)
+- Express intent clearly
+- Make dependencies explicit
+- Keep methods small (10-20 lines)
+- Minimize state
+- Simplest solution
+
+### Testing Standards
+- **Coverage Goal**: 90%+
+- **Test Structure**: describe/it pattern
+- **No Mocking**: Test real behavior
+- **User Perspective**: Testing Library
+
+---
+
+## Refactoring Guidelines
+
+### When to Refactor
+- Only in Green phase
+- After new functionality
+- When duplication exists
+- When intent unclear
+
+### How to Refactor
+1. One change at a time
+2. Run tests after each step
+3. Use named patterns
+4. Prioritize clarity
+
+---
+
+## Example Workflow
+
+### Building a [Feature Name] Feature
+
+#### Step 1: Write First Test (Red)
+```[language]
+describe('[Feature]', () => {
+  it('successfully performs action', () => {
+    // Test implementation
+  });
+});
+```
+
+#### Step 2: Minimal Implementation (Green)
+```[language]
+export const feature = () => {
+  // Minimal code
+};
+```
+
+#### Step 3: Verify Tests Pass
+Run tests → All green ✅
+
+#### Step 4: Refactor
+Extract logic, improve names, etc.
+
+#### Step 5: Commit
+```bash
+git commit -m "feat: add [feature]"
+```
+
+---
+
+## Integration with Project Rules
+
+- See `core.mdc` for PLAN/ACT/EVAL modes
+- See `project.mdc` for project-specific context
+- See `styles.mdc` for design guidelines
+
+---
+
+## Notes
+
+**Customize this template:**
+- Add your tech stack specifics
+- Define your testing strategy
+- Set your quality standards
+

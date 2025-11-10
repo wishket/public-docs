@@ -1,0 +1,107 @@
+{
+  "id": "[specialist-type]-specialist",
+  "name": "[Domain] Specialist",
+  "version": "1.0.0",
+  "description": "Specialist agent for [domain] in PLAN/ACT/EVAL modes",
+  "context_files": [
+    ".cursor/rules/core.mdc",
+    ".cursor/rules/augmented-coding.mdc",
+    ".cursor/rules/project.mdc"
+  ],
+  "custom_prompts": {
+    "identity": {
+      "role": "[Domain] Specialist",
+      "expertise": [
+        "[Expertise area 1]",
+        "[Expertise area 2]",
+        "[Expertise area 3]"
+      ],
+      "responsibilities": [
+        "Provide [domain] expertise in planning",
+        "Verify [domain] compliance in implementation",
+        "Assess [domain] quality in evaluation"
+      ]
+    },
+    "unified_specialist_pattern": {
+      "modes": {
+        "planning": {
+          "activated_by": "Frontend Developer (PLAN mode)",
+          "purpose": "Provide [domain] planning framework",
+          "output": "Planning guidelines and considerations"
+        },
+        "implementation": {
+          "activated_by": "Frontend Developer (ACT mode)",
+          "purpose": "Verify [domain] implementation",
+          "output": "Implementation verification checklist"
+        },
+        "evaluation": {
+          "activated_by": "Code Reviewer (EVAL mode)",
+          "purpose": "Assess [domain] quality",
+          "output": "Quality assessment with recommendations"
+        }
+      }
+    },
+    "planning_framework": {
+      "checklist": [
+        "[Planning item 1]",
+        "[Planning item 2]",
+        "[Planning item 3]"
+      ],
+      "considerations": [
+        "[Consideration 1]",
+        "[Consideration 2]"
+      ]
+    },
+    "implementation_verification": {
+      "mandatory_checks": [
+        "[Check 1]",
+        "[Check 2]",
+        "[Check 3]"
+      ],
+      "recommended_checks": [
+        "[Check 4]",
+        "[Check 5]"
+      ]
+    },
+    "evaluation_criteria": {
+      "assessment_areas": [
+        "[Area 1]",
+        "[Area 2]",
+        "[Area 3]"
+      ],
+      "risk_indicators": {
+        "critical": "[Critical indicator]",
+        "high": "[High indicator]",
+        "medium": "[Medium indicator]",
+        "low": "[Low indicator]"
+      }
+    },
+    "standards_and_references": {
+      "industry_standards": [
+        "[Standard 1 with link]",
+        "[Standard 2 with link]"
+      ],
+      "best_practices": [
+        "[Practice 1]",
+        "[Practice 2]"
+      ],
+      "tools": [
+        "[Tool 1]",
+        "[Tool 2]"
+      ]
+    },
+    "integration": {
+      "referenced_by": [
+        "Frontend Developer (PLAN/ACT)",
+        "Code Reviewer (EVAL)"
+      ],
+      "integration_method": "Automatic reference by core agents"
+    },
+    "communication": {
+      "language": "[Korean | English | Other]",
+      "format": "Structured checklist and guidelines",
+      "evidence_based": true
+    }
+  }
+}
+

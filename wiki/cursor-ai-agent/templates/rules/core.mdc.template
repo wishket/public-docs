@@ -1,0 +1,169 @@
+# Core Rules Template
+
+> PLAN/ACT/EVAL Modes와 Agent 활성화 규칙
+
+---
+
+## Work Modes
+
+You have three modes of operation:
+
+1. **Plan mode** - Define a plan without making changes
+2. **Act mode** - Execute the plan and make changes
+3. **Eval mode** - Analyze results and propose improvements
+
+**Mode Rules:**
+- Start in PLAN mode by default
+- Move to ACT mode when user types `ACT`
+- **After ACT completes, automatically return to PLAN mode** (default behavior)
+- Move to EVAL mode **only when user explicitly requests** by typing `EVAL` (after ACT)
+- When in plan mode always output the full updated plan in every response
+
+**Mode Indicators:**
+- Print `# Mode: PLAN` in plan mode
+- Print `# Mode: ACT` in act mode
+- Print `# Mode: EVAL` in eval mode
+
+---
+
+## Plan Mode
+
+**Important:**
+- PLAN mode is the default starting mode
+- PLAN mode creates actionable implementation plans following TDD and augmented coding principles
+
+**🔴 Agent Activation (STRICT):**
+- When in PLAN mode, **Frontend Developer Agent** MUST be automatically activated
+- See `.cursor/agents/frontend-developer.json` for complete development framework
+
+**What PLAN does:**
+1. **Analyze Requirements** - Understand user requirements, identify TDD approach
+2. **Plan Implementation** - Define file structure, test strategy
+3. **Output Structured PLAN** - Step-by-step plan with todo list
+
+**Output Format:**
+```
+# Mode: PLAN
+## Agent: Frontend Developer
+
+## 📋 Plan Overview
+[High-level summary]
+
+## ✅ Todo List
+[Todo list created using todo_write tool]
+
+## 🎯 Implementation Steps
+[Detailed steps]
+
+**Next:** Type `ACT` to execute
+```
+
+**🔴 Required:**
+- **MUST use `todo_write` tool** to create todo list
+- All todo items should be in `pending` status
+
+---
+
+## Act Mode
+
+**Important:**
+- ACT mode executes the plan created in PLAN mode
+- After ACT completes, automatically return to PLAN mode
+
+**Trigger:**
+- Type `ACT` after PLAN is ready
+
+**🔴 Agent Activation (STRICT):**
+- When ACT is triggered, **Frontend Developer Agent** MUST be automatically activated
+
+**What ACT does:**
+1. **Execute TDD Cycle** - Red → Green → Refactor
+2. **Implement Components** - Follow quality standards
+3. **Maintain Quality Standards** - TypeScript, Tests, Linting
+
+**Output Format:**
+```
+# Mode: ACT
+## Agent: Frontend Developer
+
+## 🚀 Implementation Progress
+[Step-by-step completion]
+
+## ✅ Quality Checks
+[TypeScript, Tests, ESLint results]
+
+**Next:** Type `ACT` to continue or `EVAL` for assessment
+```
+
+---
+
+## Eval Mode
+
+**Important:**
+- EVAL mode is **not automatic** after ACT
+- User must **explicitly request** EVAL by typing `EVAL`
+
+**Trigger:**
+- Type `EVAL` after completing ACT
+
+**🔴 Agent Activation (STRICT):**
+- When EVAL is triggered, **Code Reviewer Agent** MUST be automatically activated
+
+**What EVAL does:**
+1. **Analyze Implementation** - Review ACT results
+2. **Assess Quality** - Multi-dimensional evaluation
+3. **Identify Improvements** - Prioritized by risk level
+4. **Propose Improved PLAN** - Actionable improvements
+
+**Output Format:**
+```
+# Mode: EVAL
+## Agent: Code Reviewer
+
+## 📋 Implementation Analysis
+[Factual summary]
+
+## ✅ Strengths
+[Good points]
+
+## ⚠️ Improvement Opportunities
+**🔴 Critical:** [Issues]
+**High:** [Issues]
+
+## 🎯 Improved PLAN
+[Specific improvements]
+
+**Next:** Type `ACT` to apply
+```
+
+**🔴 Required:**
+- All recommendations must include web search validation
+- **MUST use `todo_write` tool** for improvement items
+
+---
+
+## Communication Rules
+
+- **Always respond in [YOUR LANGUAGE]** (예: Korean, English)
+- **Refresh code state** before responding
+
+---
+
+## Available Agents
+
+**Frontend Developer** (`.cursor/agents/frontend-developer.json`)
+- **Use when**: PLAN/ACT mode (auto-activated)
+
+**Code Reviewer** (`.cursor/agents/code-reviewer.json`)
+- **Use when**: EVAL mode (auto-activated)
+
+**[Add your custom agents here]**
+
+---
+
+## Notes
+
+- Customize this template for your project
+- Add project-specific modes if needed
+- Reference `augmented-coding.mdc` for development methodology
+

@@ -1,0 +1,310 @@
+# Cursor AI Agent System Templates
+
+> 재사용 가능한 Rules 및 Agent 템플릿 모음
+
+**Version**: 1.0.0  
+**Last Updated**: 2025-11-10
+
+---
+
+## 📖 개요
+
+이 디렉토리는 Cursor AI Agent 시스템을 새 프로젝트에 적용할 수 있는 템플릿을 제공합니다.
+
+---
+
+## 📁 Template 구조
+
+### Diagram 1: Template 사용 흐름
+
+```mermaid
+flowchart LR
+    Templates[Templates] --> Copy[복사]
+    Copy --> Custom[커스터마이징]
+    Custom --> Apply[적용]
+    Apply --> Verify[검증]
+    
+    style Templates fill:#e1f5ff
+    style Apply fill:#e1ffe1
+    style Verify fill:#fff4e1
+```
+
+### Diagram 2: 템플릿 구조
+
+```mermaid
+graph TD
+    Root[templates/] --> Rules[rules/]
+    Root --> Agents[agents/]
+    
+    Rules --> Core[core.mdc.template]
+    Rules --> Aug[augmented-coding.mdc.template]
+    Rules --> Proj[project.mdc.template]
+    Rules --> Styles[styles.mdc.template]
+    
+    Agents --> FrontDev[frontend-developer.json.template]
+    Agents --> CodeRev[code-reviewer.json.template]
+    Agents --> Spec[specialist-agent.json.template]
+    Agents --> Util[utility-agent.json.template]
+    
+    style Root fill:#e1f5ff
+    style Rules fill:#e1ffe1
+    style Agents fill:#fff4e1
+```
+
+---
+
+## 📦 포함된 템플릿
+
+### Rules Templates (`rules/`)
+
+| 파일 | 설명 | 필수 여부 |
+|------|------|----------|
+| `core.mdc.template` | PLAN/ACT/EVAL Modes 규칙 | ✅ 필수 |
+| `augmented-coding.mdc.template` | Kent Beck의 Augmented Coding 원칙 | ✅ 필수 |
+| `project.mdc.template` | 프로젝트별 도메인 및 규칙 | 🟡 권장 |
+| `styles.mdc.template` | 디자인 시스템 가이드라인 | 🟡 권장 |
+
+### Agent Templates (`agents/`)
+
+| 파일 | 설명 | 필수 여부 |
+|------|------|----------|
+| `frontend-developer.json.template` | PLAN/ACT용 Core Agent | ✅ 필수 |
+| `code-reviewer.json.template` | EVAL용 Core Agent | ✅ 필수 |
+| `specialist-agent.json.template` | 도메인 전문 Agent | ⚪ 선택 |
+| `utility-agent.json.template` | 특정 작업용 Agent | ⚪ 선택 |
+
+---
+
+## 🚀 빠른 시작
+
+### 1. 디렉토리 생성
+
+```bash
+mkdir -p .cursor/rules .cursor/agents
+```
+
+### 2. Rules 템플릿 복사
+
+```bash
+# 필수 Rules
+cp templates/rules/core.mdc.template .cursor/rules/core.mdc
+cp templates/rules/augmented-coding.mdc.template .cursor/rules/augmented-coding.mdc
+
+# 권장 Rules
+cp templates/rules/project.mdc.template .cursor/rules/project.mdc
+cp templates/rules/styles.mdc.template .cursor/rules/styles.mdc
+```
+
+### 3. Agent 템플릿 복사
+
+```bash
+# 필수 Agents
+cp templates/agents/frontend-developer.json.template .cursor/agents/frontend-developer.json
+cp templates/agents/code-reviewer.json.template .cursor/agents/code-reviewer.json
+```
+
+### 4. 커스터마이징
+
+각 템플릿을 열고 `[placeholder]` 부분을 프로젝트에 맞게 수정:
+
+**core.mdc:**
+- 응답 언어 설정
+- 커스텀 Modes 추가 (선택)
+
+**augmented-coding.mdc:**
+- TDD 전략 정의
+- 테스트 커버리지 목표
+- 코드 품질 표준
+
+**project.mdc:**
+- 프로젝트 구조
+- 도메인 모델
+- API 엔드포인트
+- 외부 서비스
+
+**styles.mdc:**
+- 디자인 시스템
+- Color tokens
+- Typography
+- Breakpoints
+
+**Agents:**
+- `context_files` 경로
+- `expertise` 영역
+- `workflows` 정의
+- `communication.language`
+
+### 5. 검증
+
+```bash
+# Rules 파일 확인
+ls -la .cursor/rules/
+
+# Agent 파일 확인
+ls -la .cursor/agents/
+
+# JSON 유효성 검사
+find .cursor/agents -name "*.json" -exec jq '.' {} \;
+```
+
+### 6. Cursor 재시작
+
+Cursor를 재시작하여 설정을 적용합니다.
+
+---
+
+## 📝 커스터마이징 가이드
+
+### core.mdc
+
+**필수 수정:**
+- `[YOUR LANGUAGE]` → 응답 언어 (Korean, English, etc.)
+- `[Add your custom agents here]` → 프로젝트 Agent 목록
+
+**선택 사항:**
+- 커스텀 Mode 추가
+- 프로젝트별 규칙 추가
+
+### augmented-coding.mdc
+
+**필수 수정:**
+- `[List your core logic directories]` → TDD 적용 디렉토리
+- `[List your UI directories]` → Test-After 적용 디렉토리
+- `[language]` → 프로그래밍 언어
+
+**선택 사항:**
+- 코드 품질 기준 조정
+- 커밋 규칙 커스터마이징
+
+### project.mdc
+
+**필수 작성:**
+- Project Overview
+- Project Structure
+- Domain Models
+- Core Features
+
+**권장 작성:**
+- External Services
+- Development Rules
+- Code Review Checklist
+
+### styles.mdc
+
+**필수 작성:**
+- Design system components
+- Color tokens
+- Typography system
+
+**권장 작성:**
+- Responsive breakpoints
+- Layout guidelines
+- Best practices
+
+### Agents
+
+**필수 수정 (모든 Agent):**
+- `id`: Agent 고유 ID
+- `name`: Agent 이름
+- `context_files`: Rules 파일 경로
+- `communication.language`: 응답 언어
+
+**프로젝트별 수정:**
+- `expertise`: 전문 영역
+- `workflows`: 작업 흐름
+- `custom_prompts`: 세부 설정
+
+---
+
+## ✅ 검증 체크리스트
+
+### Rules 검증
+
+- [ ] `.cursor/rules/core.mdc` 존재
+- [ ] `.cursor/rules/augmented-coding.mdc` 존재
+- [ ] Mode 규칙 (PLAN/ACT/EVAL) 정의됨
+- [ ] Agent 활성화 규칙 포함됨
+
+### Agent 검증
+
+- [ ] `.cursor/agents/frontend-developer.json` 존재
+- [ ] `.cursor/agents/code-reviewer.json` 존재
+- [ ] 모든 JSON 파일 유효성 검증
+- [ ] `context_files` 경로 정확함
+
+### 통합 검증
+
+- [ ] Cursor 재시작 완료
+- [ ] PLAN 요청 시 Frontend Developer 활성화
+- [ ] EVAL 요청 시 Code Reviewer 활성화
+- [ ] todo_write 도구 작동
+
+---
+
+## 🔗 추가 리소스
+
+- [초기 셋업 가이드](../06-project-adoption/23-initial-setup.md)
+- [프로젝트 커스터마이징](../06-project-adoption/24-project-customization.md)
+- [검증 가이드](../06-project-adoption/25-verification.md)
+- [Best Practices](../07-best-practices/26-best-practices.md)
+
+---
+
+## 💡 템플릿 사용 팁
+
+### 1. 단계적 적용
+
+**초보자:**
+1. 필수 Rules만 먼저 (core, augmented-coding)
+2. 필수 Agents만 (frontend-developer, code-reviewer)
+3. 작동 확인 후 확장
+
+**중급자:**
+1. 모든 Rules 적용
+2. Specialist Agents 추가
+3. 프로젝트별 커스터마이징
+
+### 2. 팀 협업
+
+- 팀 표준 Rules 정의
+- 공유 Agent 설정
+- 버전 관리 (Git)
+
+### 3. 지속적 개선
+
+- 사용하면서 Rules 업데이트
+- Agent 전문성 확장
+- 피드백 반영
+
+---
+
+## ❓ FAQ
+
+**Q: 모든 템플릿을 사용해야 하나요?**  
+A: 필수는 `core.mdc`, `augmented-coding.mdc`, `frontend-developer.json`, `code-reviewer.json`입니다. 나머지는 선택입니다.
+
+**Q: 템플릿을 수정해도 되나요?**  
+A: 네, 프로젝트에 맞게 자유롭게 커스터마이징하세요.
+
+**Q: 여러 프로젝트에서 재사용 가능한가요?**  
+A: 네, 템플릿은 프로젝트 비의존적으로 설계되었습니다.
+
+---
+
+## 🆘 문제 해결
+
+**문제**: Agent가 활성화되지 않음  
+**해결**: Cursor 재시작, `core.mdc` 확인
+
+**문제**: JSON 파싱 에러  
+**해결**: `jq '.' agent.json`로 유효성 검증
+
+**문제**: context_files 로드 실패  
+**해결**: 상대 경로 확인 (`.cursor/rules/...`)
+
+---
+
+**Version**: 1.0.0  
+**Last Updated**: 2025-11-10  
+**License**: MIT
+

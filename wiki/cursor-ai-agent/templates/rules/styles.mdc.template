@@ -1,0 +1,148 @@
+# Styles Rules Template
+
+> Design system and styling guidelines
+
+---
+
+## Philosophy
+
+**Always prefer your design system components over custom implementations.**
+
+Priority order:
+1. **Design system components** - Use when available
+2. **Design tokens** - Use consistent tokens
+3. **Custom components** - Only when necessary
+
+---
+
+## Component Usage
+
+### Available Components
+[List your design system components]
+
+**Examples:**
+- **Form**: Button, Input, Select, Checkbox
+- **Feedback**: Modal, Toast, Dialog
+- **Display**: Typography, Badge, Card
+
+**Always check design system first before creating custom components.**
+
+---
+
+## className Composition
+
+### Use [Your className utility] (Required)
+
+**Example with twMerge:**
+```typescript
+import { twMerge } from 'tailwind-merge';
+
+const Card = ({ className, ...props }) => (
+  <div className={twMerge('rounded-lg bg-white p-4', className)} {...props} />
+);
+```
+
+**Anti-Patterns:**
+```typescript
+// ❌ Bad: String concatenation
+className={`flex items-center ${props.className}`}
+
+// ❌ Bad: Template literals
+className={`flex ${isActive ? 'active' : ''}`}
+```
+
+---
+
+## Color Tokens
+
+### Use [Your prefix] (Required)
+
+**Examples:**
+```tsx
+// ✅ Good: Design tokens
+<div className="text-primary-900 bg-primary-500 border-gray-200" />
+
+// ❌ Bad: Arbitrary colors
+<div className="text-[#333] bg-blue-500" />
+```
+
+**Common tokens:**
+- Text: `text-gray-600`, `text-gray-900`, `text-primary-600`
+- Background: `bg-white`, `bg-gray-50`, `bg-primary-500`
+- Border: `border-gray-200`, `border-gray-300`
+
+---
+
+## Typography
+
+### Use [Your Typography Component]
+
+**Example:**
+```tsx
+import { Typography } from '[your-design-system]';
+
+<Typography variant="body1" className="text-gray-900">
+  Content
+</Typography>
+```
+
+**Variants:**
+- Use `variant` prop for base size
+- Use responsive classes for breakpoints
+
+---
+
+## Responsive Design
+
+### Breakpoints
+
+**Customize for your project:**
+- `mobile:` - Mobile devices
+- `tablet:` - Tablet devices
+- `desktop:` - Desktop devices
+
+**Example:**
+```tsx
+<div className="p-4 mobile:p-6 tablet:p-8 desktop:p-12" />
+```
+
+---
+
+## Layout Guidelines
+
+### Grid System
+[Define your grid system]
+
+### Spacing
+[Define spacing scale]
+
+### Z-Index
+[Define z-index scale]
+
+---
+
+## Best Practices
+
+### Do ✅
+- Use design system components first
+- Use design tokens for colors
+- Apply consistent spacing
+- Follow responsive patterns
+
+### Don't ❌
+- Create custom components unnecessarily
+- Use arbitrary values
+- Mix styling approaches
+- Ignore breakpoints
+
+---
+
+## Notes
+
+Customize this template with:
+- Your design system components
+- Your color tokens and naming
+- Your spacing and layout system
+- Your responsive breakpoints
+- Your typography scale
+

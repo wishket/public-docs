@@ -1,0 +1,141 @@
+# Project Rules Template
+
+> Project-specific context and domain knowledge
+
+---
+
+## Project Overview
+
+### Project Name
+[Your Project Name]
+
+### Description
+[Brief project description]
+
+### Tech Stack
+- **Framework**: [e.g., Next.js 15, React 19]
+- **Language**: [e.g., TypeScript 5.8]
+- **State Management**: [e.g., React Query, Zustand]
+- **Styling**: [e.g., Tailwind CSS, Design System]
+- **Testing**: [e.g., Jest, Cypress]
+
+---
+
+## Project Structure
+
+```
+src/
+├── [layer-1]/     # [Description]
+├── [layer-2]/     # [Description]
+├── [layer-3]/     # [Description]
+└── shared/        # Common modules
+```
+
+**Layer Dependencies**:
+```
+[layer-1] → [layer-2] → [layer-3] → shared
+```
+
+---
+
+## Domain Models
+
+### [Entity 1]
+- **Purpose**: [What it does]
+- **Key Fields**: [List fields]
+- **APIs**: [List API endpoints]
+- **Related Entities**: [List relations]
+
+### [Entity 2]
+- **Purpose**: [What it does]
+- **Key Fields**: [List fields]
+- **APIs**: [List API endpoints]
+
+---
+
+## Core Features
+
+### 1. [Feature Name]
+- **Description**: [What it does]
+- **User Flow**: [Step-by-step]
+- **Components**: [List components]
+- **APIs**: [List endpoints]
+
+### 2. [Feature Name]
+- **Description**: [What it does]
+- **User Flow**: [Step-by-step]
+
+---
+
+## Development Rules
+
+### File Naming
+- **Component**: `{Name}.tsx`
+- **Sub-components**: `{Name}.parts.tsx`
+- **Types**: `{Name}.types.ts`
+- **Tests**: `{Name}.unit.spec.tsx`
+
+### Import/Export
+- Use absolute paths: `@/`
+- Export public API through `index.ts`
+
+### Type Safety
+- No `any` usage
+- Explicit types always
+
+---
+
+## External Services
+
+### [Service 1]
+- **Purpose**: [e.g., Authentication]
+- **Provider**: [e.g., Auth0, Firebase]
+- **Integration**: [How it's integrated]
+
+### [Service 2]
+- **Purpose**: [e.g., Analytics]
+- **Provider**: [e.g., Google Analytics]
+
+---
+
+## Code Review Checklist
+
+### Required
+- [ ] TypeScript: No `any`
+- [ ] Tests: 90%+ coverage
+- [ ] Linter: Zero errors
+- [ ] [Add project-specific checks]
+
+### Architecture
+- [ ] Layer boundaries respected
+- [ ] Dependency direction correct
+- [ ] [Add architecture checks]
+
+### Performance
+- [ ] [Add performance checks]
+
+### Security
+- [ ] [Add security checks]
+
+---
+
+## Important Guidelines
+
+### Never Do ❌
+- [List anti-patterns]
+- [List forbidden practices]
+
+### Must Do ✅
+- [List required practices]
+- [List coding standards]
+
+---
+
+## Notes
+
+Fill in this template with your project specifics:
+- Domain models and entities
+- API endpoints and integration
+- Business rules and workflows
+- Project-specific standards
+
