@@ -146,6 +146,223 @@ Frontend Developer (PLAN) → Planning Specialist
 Frontend Developer (ACT) → Implementation Specialist
 Code Reviewer (EVAL) → Evaluation Specialist
 ```
+---
+# Specialist Agent Modes 워크플로우
+
+## Mode 비교 다이어그램
+
+```mermaid
+flowchart TD
+    Start([개발 시작]) --> PlanMode[PLAN Mode]
+    
+    PlanMode --> Planning[Planning Mode<br/>계획 수립]
+    Planning --> PlanOutput["📋 계획 및 전략 제시<br/>• 무엇을 어떻게 구현할지<br/>• Risk Assessment<br/>• 구현 가이이드라인"]
+    
+    PlanOutput --> ActMode{사용자: ACT}
+    ActMode -->|ACT 입력| Implementation[Implementation Mode<br/>구현 검증]
+    
+    Implementation --> ImplOutput["✅ 구현 검증 결과<br/>• 계획대로 구현되었는지<br/>• 위반 사항 감지<br/>• Critical/High/Medium/Low"]
+    
+    ImplOutput --> ReturnPlan[자동으로 PLAN Mode로 복귀]
+    ReturnPlan --> PlanMode
+    
+    ImplOutput --> EvalMode{사용자: EVAL}
+    EvalMode -->|EVAL 입력| Evaluation[Evaluation Mode<br/>품질 평가]
+    
+    Evaluation --> EvalOutput["🔍 평가 및 개선 제안<br/>• 코드 품질 평가<br/>• 문제점 식별<br/>• 우선순위별 개선안"]
+    
+    EvalOutput --> ImprovedPlan[개선된 PLAN 생성]
+    ImprovedPlan --> PlanMode
+    
+    style Planning fill:#e1f5ff,stroke:#0277bd,stroke-width:2px
+    style Implementation fill:#fff3e0,stroke:#f57c00,stroke-width:2px
+    style Evaluation fill:#f3e5f5,stroke:#7b1fa2,stroke-width:2px
+    style PlanOutput fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+    style ImplOutput fill:#fff9c4,stroke:#f9a825,stroke-width:2px
+    style EvalOutput fill:#fce4ec,stroke:#c2185b,stroke-width:2px
+```
+
+## Specialist Agent별 Mode 상세 비교
+
+```mermaid
+graph TB
+    subgraph "Planning Mode - 계획 수립"
+        P1[컨텍스트 파악] --> P2[계획 수립]
+        P2 --> P3[전략 제시]
+        P3 --> P4[Risk Assessment]
+        P4 --> P5["출력: 계획 및 가이드라인"]
+    end
+    
+    subgraph "Implementation Mode - 구현 검증"
+        I1[컨텍스트 파악] --> I2[구현 검증]
+        I2 --> I3[위반 감지]
+        I3 --> I4[검증 결과 보고]
+        I4 --> I5["출력: 검증 결과 및 위반 사항"]
+    end
+    
+    subgraph "Evaluation Mode - 품질 평가"
+        E1[컨텍스트 파악] --> E2[코드 리뷰]
+        E2 --> E3[문제점 식별]
+        E3 --> E4[개선안 제시]
+        E4 --> E5["출력: 평가 결과 및 개선 권장사항"]
+    end
+    
+    style P1 fill:#e1f5ff
+    style P2 fill:#e1f5ff
+    style P3 fill:#e1f5ff
+    style P4 fill:#e1f5ff
+    style P5 fill:#c8e6c9
+    
+    style I1 fill:#fff3e0
+    style I2 fill:#fff3e0
+    style I3 fill:#fff3e0
+    style I4 fill:#fff3e0
+    style I5 fill:#ffe082
+    
+    style E1 fill:#f3e5f5
+    style E2 fill:#f3e5f5
+    style E3 fill:#f3e5f5
+    style E4 fill:#f3e5f5
+    style E5 fill:#f8bbd0
+```
+
+## Mode별 체크리스트 특성
+
+```mermaid
+mindmap
+  root((Specialist Agent<br/>Modes))
+    Planning
+      "MUST plan"
+      계획 수립
+      전략 제시
+      Risk Assessment
+      구현 가이드라인
+    Implementation
+      "MUST verify"
+      구현 검증
+      위반 감지
+      검증 결과 보고
+      Critical/High/Medium/Low
+    Evaluation
+      "MUST verify"
+      코드 리뷰
+      문제점 식별
+      개선안 제시
+      우선순위별 권장사항
+```
+
+## Specialist Agent 종류별 Mode 적용 예시
+
+```mermaid
+graph LR
+    subgraph "Architecture Specialist"
+        A1[Planning<br/>레이어 배치 계획] --> A2[Implementation<br/>레이어 배치 검증] --> A3[Evaluation<br/>레이어 경계 위반 검토]
+    end
+    
+    subgraph "Code Quality Specialist"
+        C1[Planning<br/>SOLID 원칙 계획] --> C2[Implementation<br/>SOLID 원칙 검증] --> C3[Evaluation<br/>SOLID 위반 평가]
+    end
+    
+    subgraph "Test Strategy Specialist"
+        T1[Planning<br/>TDD vs Test-After 결정] --> T2[Implementation<br/>TDD 워크플로우 검증] --> T3[Evaluation<br/>테스트 품질 평가]
+    end
+    
+    subgraph "Performance Specialist"
+        P1[Planning<br/>번들 크기 최적화 계획] --> P2[Implementation<br/>번들 크기 검증] --> P3[Evaluation<br/>성능 문제 평가]
+    end
+    
+    subgraph "Security Specialist"
+        S1[Planning<br/>인증 구현 계획] --> S2[Implementation<br/>인증 구현 검증] --> S3[Evaluation<br/>보안 취약점 평가]
+    end
+    
+    style A1 fill:#e1f5ff
+    style A2 fill:#fff3e0
+    style A3 fill:#f3e5f5
+    
+    style C1 fill:#e1f5ff
+    style C2 fill:#fff3e0
+    style C3 fill:#f3e5f5
+    
+    style T1 fill:#e1f5ff
+    style T2 fill:#fff3e0
+    style T3 fill:#f3e5f5
+    
+    style P1 fill:#e1f5ff
+    style P2 fill:#fff3e0
+    style P3 fill:#f3e5f5
+    
+    style S1 fill:#e1f5ff
+    style S2 fill:#fff3e0
+    style S3 fill:#f3e5f5
+```
+
+## 전체 워크플로우 타임라인
+
+```mermaid
+gantt
+    title Specialist Agent Mode 워크플로우 타임라인
+    dateFormat X
+    axisFormat %s
+    
+    section Planning
+    컨텍스트 파악           :a1, 0, 1
+    계획 수립               :a2, after a1, 2
+    전략 제시               :a3, after a2, 1
+    Risk Assessment         :a4, after a3, 1
+    
+    section Implementation
+    구현 검증               :b1, after a4, 2
+    위반 감지               :b2, after b1, 1
+    검증 결과 보고           :b3, after b2, 1
+    
+    section Evaluation
+    코드 리뷰               :c1, after b3, 2
+    문제점 식별             :c2, after c1, 1
+    개선안 제시             :c3, after c2, 1
+```
+
+## Mode별 출력 형식 비교
+
+```mermaid
+graph TD
+    subgraph "Planning Output"
+        PO1[계획 및 전략]
+        PO2[Risk Assessment<br/>Critical/High/Medium/Low]
+        PO3[구현 가이드라인]
+        PO4[파일 구조 계획]
+    end
+    
+    subgraph "Implementation Output"
+        IO1[구현 검증 결과]
+        IO2[위반 사항 감지<br/>Critical/High/Medium/Low]
+        IO3[검증 체크리스트]
+        IO4[수정 제안]
+    end
+    
+    subgraph "Evaluation Output"
+        EO1[품질 평가 결과]
+        EO2[문제점 식별<br/>Critical/High/Medium/Low]
+        EO3[개선 권장사항]
+        EO4[우선순위별 개선안]
+    end
+    
+    style PO1 fill:#c8e6c9
+    style PO2 fill:#c8e6c9
+    style PO3 fill:#c8e6c9
+    style PO4 fill:#c8e6c9
+    
+    style IO1 fill:#ffe082
+    style IO2 fill:#ffe082
+    style IO3 fill:#ffe082
+    style IO4 fill:#ffe082
+    
+    style EO1 fill:#f8bbd0
+    style EO2 fill:#f8bbd0
+    style EO3 fill:#f8bbd0
+    style EO4 fill:#f8bbd0
+```
+
+
 
 ---
 
